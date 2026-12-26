@@ -16,6 +16,7 @@ function App() {
   return <><Editor key={mode} ref={ref} height={n > 1 ? "520px" : "400px"} previewStyle={n > 2 ? "vertical" : "tab"} initialEditType="markdown" initialValue="hello"
     className="mine" editImage={mode === "annotate" ? (p) => annotate(p) : undefined} uploadImage={mode === "base64" ? undefined : upload}
     hooks={mode === "own" ? { addImageBlobHook: (b, cb) => cb("/own", "own") } : undefined}
+    customHTMLSanitizer={mode === "clean" ? (html) => html.replace(/ on[a-z]+="[^"]*"/g, "") : undefined}
     onChange={() => window.log.push("change" + n)} onLoad={() => window.log.push("load")} style={{ display: shown ? "" : "none" }} />{shown && <Viewer initialValue="**bold**" />}</>;
 }
 const tree = (on) => on ? (strict ? <React.StrictMode><App /></React.StrictMode> : <App />) : null;

@@ -60,7 +60,10 @@ export class Editor extends Host {
   make(options) {
     const hooks = { ...options.hooks };
     if (!hooks.addImageBlobHook && (this.props.editImage || this.props.uploadImage)) hooks.addImageBlobHook = (picture, insert) => { this.picture(picture, insert); };
-    return new ToastEditor({ ...options, hooks });
+    const editor = new ToastEditor({ ...options, hooks }), clean = options.customHTMLSanitizer;
+    // The editor uses your cleaner for its text. Here it also goes over what is given to setHTML().
+    if (clean) { const setHTML = editor.setHTML.bind(editor); editor.setHTML = (html = "", ...rest) => setHTML(clean(html), ...rest); }
+    return editor;
   }
 
   async picture(picture, insert) {

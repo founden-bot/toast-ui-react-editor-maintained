@@ -73,7 +73,12 @@ var Editor = class extends Host {
     if (!hooks.addImageBlobHook && (this.props.editImage || this.props.uploadImage)) hooks.addImageBlobHook = (picture, insert) => {
       this.picture(picture, insert);
     };
-    return new ToastEditor({ ...options, hooks });
+    const editor = new ToastEditor({ ...options, hooks }), clean = options.customHTMLSanitizer;
+    if (clean) {
+      const setHTML = editor.setHTML.bind(editor);
+      editor.setHTML = (html = "", ...rest) => setHTML(clean(html), ...rest);
+    }
+    return editor;
   }
   async picture(picture, insert) {
     const { editImage, uploadImage } = this.props;

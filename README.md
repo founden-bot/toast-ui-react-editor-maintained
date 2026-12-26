@@ -78,6 +78,25 @@ import { annotate } from "snapapp-annotate";
 
 SnapApp Annotate is free with a small mark, or [paid once without it](https://snapapp.im/annotate#license). This package is free and works without it. If you set `hooks.addImageBlobHook` yourself, yours is used and these two props are not.
 
+## Text written by other people
+
+The editor has DOMPurify 2.3.3 of 2021 built into its file, to take scripts out of HTML. That is why `npm audit` warns, and an `overrides` entry for `dompurify` silences the warning without changing the editor. Give it the current one instead:
+
+```sh
+npm install dompurify
+```
+
+```jsx
+import DOMPurify from "dompurify";
+
+const clean = (html) => DOMPurify.sanitize(html);
+
+<Editor customHTMLSanitizer={clean} />
+<Viewer customHTMLSanitizer={clean} />
+```
+
+In this package your cleaner also goes over what you give to `getInstance().setHTML()`. `usageStatistics={false}` stops the editor from telling Google Analytics on which site it runs.
+
 ## The color plugin
 
 `@toast-ui/editor-plugin-color-syntax` needs `tui-color-picker.css`, and Next.js 16 and Vite 8 stop at that file with "Unexpected token Semicolon". [The fix](https://dev.to/snapapp/unexpected-token-semicolon-in-tui-color-pickercss-the-fix-for-nextjs-16-and-vite-8-4j1b).

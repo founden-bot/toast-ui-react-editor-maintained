@@ -24,6 +24,7 @@ await Promise.all(process.argv.slice(2).flatMap((dir) => ["toast-ui-react-editor
       await p.evaluate(() => setMode("upload")); await p.waitForTimeout(300); await paste(); await p.waitForTimeout(600); is("uploadImage alone", /\(\/up\/2\)/.test(await md()), await md());
       await p.evaluate(() => setMode("own")); await p.waitForTimeout(300); await paste(); await p.waitForTimeout(500); is("your own hook comes first", /!\[own\]\(\/own\)/.test(await md()) && await p.evaluate(() => uploads) === 2, await md());
       await p.evaluate(() => setMode("base64")); await p.waitForTimeout(300); await paste(); await p.waitForTimeout(600); is("neither: base64 as before", /\(data:image\/png;base64/.test(await md()), (await md()).slice(0, 80));
+      await p.evaluate(() => setMode("clean")); await p.waitForTimeout(300); is("your cleaner goes over setHTML", await p.evaluate(async () => { window.ran = 0; ref.current.getInstance().setHTML('<p>x <img src="/none.png" onerror="ran=1"></p>'); await new Promise((r) => setTimeout(r, 400)); return !ran && ref.current.getInstance().getMarkdown().includes("x"); }), "");
       is("className and style", await count(".mine") === 1, "");
     }
     await p.evaluate(() => stop()); await p.waitForTimeout(300);
