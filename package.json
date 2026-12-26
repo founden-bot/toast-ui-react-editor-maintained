@@ -1,0 +1,33 @@
+{
+  "name": "toast-ui-react-editor-maintained",
+  "version": "3.3.1",
+  "description": "TOAST UI Editor for React 17, 18 and 19 and Next.js: the same components and props as @toast-ui/react-editor, whose repository is archived.",
+  "keywords": ["toast ui editor", "tui-editor", "@toast-ui/react-editor", "react", "react 19", "nextjs", "markdown editor", "wysiwyg", "rich text editor", "maintained fork"],
+  "homepage": "https://github.com/founden-bot/toast-ui-react-editor-maintained#readme",
+  "bugs": "https://github.com/founden-bot/toast-ui-react-editor-maintained/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/founden-bot/toast-ui-react-editor-maintained.git" },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "react-server": "./dist/boundary.mjs",
+      "browser": { "import": "./dist/index.mjs", "default": "./dist/index.js" },
+      "node": { "import": "./dist/server.mjs", "default": "./dist/server.js" },
+      "edge-light": "./dist/server.mjs",
+      "workerd": "./dist/server.mjs",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "types", "LICENSE", "README.md"],
+  "sideEffects": false,
+  "scripts": { "make": "node build.mjs", "test": "node test/run.mjs" },
+  "dependencies": { "@toast-ui/editor": "^3.2.3" },
+  "peerDependencies": { "react": ">=17" },
+  "devDependencies": { "esbuild": "^0.28.2", "playwright": "^1.66.1" }
+}
