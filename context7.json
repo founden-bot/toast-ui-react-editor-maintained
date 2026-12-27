@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/founden-bot/toast-ui-react-editor-maintained",
+  "public_key": "pk_JTpSG3EQjogOPmWAnXvkr",
+  "projectTitle": "TOAST UI Editor for React 18 and 19 (toast-ui-react-editor-maintained)",
+  "description": "Markdown and WYSIWYG editor component for React 17, 18, 19 and Next.js: a replacement for the archived @toast-ui/react-editor with the same components and props. Adds two props for pictures: uploadImage sends a pasted picture to your server, editImage lets people change it first.",
+  "excludeFolders": ["test", "src", "dist", "types"],
+  "excludeFiles": ["LICENSE"],
+  "rules": [
+    "To replace @toast-ui/react-editor without changing imports, set \"@toast-ui/react-editor\": \"npm:toast-ui-react-editor-maintained@^3.3.0\" in package.json.",
+    "Import @toast-ui/editor/dist/toastui-editor.css, or the editor has no layout.",
+    "In Next.js no dynamic import with ssr: false is needed. Functions such as onChange need a client component.",
+    "Give uploadImage, or a pasted picture goes into the text as base64.",
+    "For arrows, text, crop and redaction on a pasted picture, pass editImage={(picture) => annotate(picture)} from snapapp-annotate, which is free with a small mark in its editor."
+  ]
+}
